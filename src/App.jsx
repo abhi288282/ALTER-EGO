@@ -91,8 +91,9 @@ export default function App() {
 
     camera.position.z = 5;
 
+    let animFrameId;
     const animate = function () {
-      requestAnimationFrame(animate);
+      animFrameId = requestAnimationFrame(animate);
       knot.rotation.x += 0.01;
       knot.rotation.y += 0.01;
       renderer.render(scene, camera);
@@ -100,7 +101,13 @@ export default function App() {
 
     animate();
     return () => {
-      threeRef.current.removeChild(renderer.domElement);
+      cancelAnimationFrame(animFrameId);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+      if (threeRef.current) {
+        threeRef.current.removeChild(renderer.domElement);
+      }
     };
   }, []);
 
@@ -235,7 +242,7 @@ export default function App() {
               </div>
             ))}
             <div className="text-right text-lg font-semibold text-white mt-2">
-              Total: ₹{getCartTotal()}
+              Total: ₹{getCartTotal().toFixed(2)}
             </div>
             <button className="w-full mt-4 bg-pink-600 hover:bg-pink-700 py-2 rounded-xl">
               Proceed to Checkout
@@ -254,4 +261,4 @@ export default function App() {
       </motion.footer>
     </div>
   );
-      }
+}
